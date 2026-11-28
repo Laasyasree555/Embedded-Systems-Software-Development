@@ -1,0 +1,119 @@
+WHY USING FUNCTIONS?
+- Function is a block of code used to perform a specific task/operation.
+- For example, when i wanted to add two numbers multiple times, i have to write code everytime while reading inputs.
+- it helps in reusability - helps in reducing the lines of the code.
+- divide & conquer - that breaks a complex problem into smaller subproblems of the same type, solves them, and combines their results in final answer.
+- Functions are two types:
+1) few functions are already defined in header files like printf, scanf, etc
+2) user defined functions
+- we have to call a function in main(), and define a function, which consists of the task.
+- we can call other function in function definition, but we cannot define a function in another function definition.
+eg:
+#include <stdio.h>
+void sub()
+{
+    int a, b, sub = 0;
+    scanf("%d %d", &a, &b);
+    sub = a-b;
+    printf("%d\n", sub);
+}
+void sum()
+{
+    int a, b, sum = 0;
+    scanf("%d %d", &a, &b);
+    sum = a+b;
+    printf("%d\n", sum);
+    sub();
+}
+int main() {
+    sum();
+    sum();
+    printf("hello\n");
+}
+
+output:
+8 5
+13
+8 5
+3
+4 2
+6
+1 2
+-1
+hello
+
+CLASSIFICATIONS OF FUNCTIONS:
+
+1) No argument no return datatype
+eg:
+#include <stdio.h>
+void sum()
+{
+    int a, b, sum = 0;
+    scanf("%d %d", &a, &b);
+    sum = a+b;
+    printf("%d\n", sum);
+}
+void main() {
+    sum();
+}
+output:
+a= 5, b= 7
+output : 12
+
+2) No argument with return datatype
+eg:
+#include <stdio.h>
+int sum()
+{
+    int a, b;
+    scanf("%d %d", &a, &b);
+    return a+b;
+}
+int main() {
+    int res = sum();
+    printf("%d\n", res);
+}
+output:
+a = 10, b= 20;
+sum = 30
+
+3) with argument without return datatype
+eg:
+#include <stdio.h>
+
+void sum(int a, int b)
+{
+    printf("sum = %d\n", a + b);
+}
+
+int main(void)
+{
+    int a, b;
+    scanf("%d %d", &a, &b);
+    sum(a, b);
+    return 0;
+}
+output:
+a = 10, b= 20;
+sum = 30
+4) with argument with return datatype
+eg:
+#include <stdio.h>
+
+int sum(int a, int b)
+{
+    return a + b;
+}
+
+int main(void)
+{
+    int a, b;
+    scanf("%d %d", &a, &b);
+    int res = sum(a, b);
+    printf("sum = %d\n", res);
+    return 0;
+}
+output:
+a = 10, b= 20;
+sum = 30
