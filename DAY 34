@@ -1,3 +1,4 @@
+//Q1- WAP to check whether the character is present in string or not
 /*
 #include <stdio.h>
 int present_or_not(char *str, char ch)
@@ -30,6 +31,8 @@ int main() {
 }
 */
 
+
+//Q2- WAP to print only the firstword in the string
 /*
 #include <stdio.h>
 int firstword(char *str)
@@ -50,6 +53,8 @@ int main() {
 }
 */
 
+
+//Q3- WAP to print only the lastword in the string
 /*
 #include <stdio.h>
 #include <string.h>
@@ -78,6 +83,7 @@ int main() {
 }
 */
 
+//WAP to check whether vowels present in the string or not.
 /*
 #include <stdio.h>
 int vowel(char *str)
