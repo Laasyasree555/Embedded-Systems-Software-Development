@@ -1,0 +1,81 @@
+5) 
+strchr- string character
+- returns a pointer to the first occurene of the character c in the string
+prototype:
+char *strchr(char *c, int/char c);
+eg:
+char *my_strchr(char *str, char c)
+{
+int i = 0;
+while(str[i] != '\0')
+{
+if(str[i] == ch)
+return &str[i];
+i++;
+}
+return NULL;
+}
+int main()
+{
+char str[] = "are you okay"
+char ch = 'y';
+char *ptr = strchr(str, ch);
+if(ptr != NULL)
+printf("character is present");
+else
+printf("character is not present");
+}
+
+- NULL = address 0, it is present in OS.
+
+6)
+strstr - finds the first occurence of the substring needle in the string haystack.
+prototype:
+char *strstr(char *haystack, char *needle);
+eg:
+//strstr example
+#include<stdio.h>
+#include <string.h>
+char *my_strStr(char* haystack, char* needle) {
+    int n = strlen(haystack), m = strlen(needle), i, j;
+    for(i = 0; i <= n; i++)
+    {
+        for(j = 0; j < m; j++)
+        if(haystack[i+j] != needle[j])
+        break;
+        if(j == m)
+        return &haystack[i];
+    }
+    return NULL;
+}
+int main()
+{
+    char haystack[50] = "are you okay";
+    char needle[20] = "yoy";
+    char *ptr = my_strStr(haystack, needle);
+    if(ptr != NULL)
+    {
+        printf("present\n");
+    }
+    else
+    printf("not present\n");
+}
+*/
+
+7)
+strtok - extracts tokens from strings
+prototype:
+char *strtok(char *s, char *delim);
+eg:
+s = "Are:you;okay\0";
+delim = :;\0;
+pseudocode:
+char *ptr = strtok(str, delim);
+while(ptr != NULL)
+{
+pf("%s", ptr);
+ptr = strtok(NULL, delim);
+}
+
+output:
+Are you okay
