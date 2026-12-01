@@ -1,0 +1,539 @@
+STORAGE CLASSES:
+1. Memory Segments in C
+A running C program generally uses different memory regions to store instructions and data.
+
+The commonly described memory regions are:
+1. Stack
+2. Heap
+3. Data segment
+4. Code (Text) segment
+There can also be a separate read-only data region for string literals and other constants.
+
+1.1 Stack
+- Stack stores function call information and automatic local variables.
+- Each function call creates a stack frame.
+- Stack frames contain information such as local variables, parameters lists and return address information.
+- When a function finishes execution, its stack frame is removed/freed.
+- Memory is automatically managed.
+- Recursive function calls also use stack memory.
+Example:
+void fun()
+{
+    int a = 10;
+}
+
+int main()
+{
+    fun();
+    return 0;
+}
+output: No output(blank)
+Here:
+- a is a local variable with automatic storage duration.
+- Its lifetime ends when fun() finishes.
+- Typically, it is stored on the stack, although the compiler may use registers or optimize it away.
+Stack overflow: If too many function calls occur, such as uncontrolled recursion, the stack may run out of space, causing a stack overflow.
+
+
+1.2 Heap
+- Heap is used for dynamic memory allocation(DMA).
+- Memory is allocated during program execution.
+- We use functions such as malloc(), calloc(), and realloc().
+- We use free() to release dynamically allocated memory.
+- The programmer is responsible for managing dynamically allocated memory.
+
+Example:
+int *ptr = malloc(sizeof(int));
+
+Here, memory for an integer is dynamically allocated on the heap.
+
+If allocation fails, malloc() returns NULL.
+
+Important correction to your notes:
+
+- memory-exhaustion errors occur when stack and heap pointers meet.
+- When the stack and heap grow towards each other and exhaust the available memory space between them, further memory allocation may fail.
+- A heap allocation can fail because sufficient suitable memory is unavailable.
+- Stack generally grows from higher memory addresses towards lower addresses.
+- Heap generally grows from lower memory addresses towards higher addresses.
+- If both regions grow sufficiently, they may run out of available space between them.
+
+
+1.3 Hole
+- A hole refers to unused or available space in the process's virtual address space.
+- In a typical memory layout diagram, it is shown between the heap and stack.
+- The heap and stack may grow towards each other in opposite directions.
+- It is a free space, It can be accesible to both stack and heap.
+Important: A hole is not a separate standard C memory segment. Its size and availability depend on the operating system and memory layout.
+
+1.4 Data Segment
+- The data segment stores global and static variables.
+- It is commonly divided into two parts:
+A. Initialized Data Segment
+- Stores initialized global and static variables.
+
+Example:
+int a = 10;
+
+int main()
+{
+    static int b = 20;
+}
+
+- Both a and b have static storage duration and are initialized with non-zero values.
+
+B. BSS Segment (Block Started by Symbol)
+- Stores uninitialized or zero-initialized global and static variables.
+- These variables are initialized to zero automatically.
+Example:
+int a;
+
+int main()
+{
+    static int b;
+}
+
+Here:
+- a = 0
+- b = 0
+Both are typically placed in the BSS segment.
+
+
+1.5 Code (Text) Segment
+- Stores the executable machine instructions of the program.
+- Typically protected against modification during normal execution.
+- String literals are generally stored in a separate read-only data region, not necessarily in the code segment.
+Example:
+char *ptr = "Hello";
+
+
+Here, "Hello" is a string literal.
+
+Important:
+- Modifying a string literal results in undefined behaviour.
+- It may cause a segmentation fault, but a segmentation fault is not guaranteed.
+ptr[0] = 'Y';  // Undefined behaviour
+
+- Remember: Never modify a string literal through a pointer.
+
+2. Scope, Lifetime and Linkage
+These three concepts are important for understanding storage classes.
+Concept	Meaning
+Scope	Where a variable can be accessed in the program
+Lifetime	How long the variable exists in memory
+Linkage	Whether the same identifier can refer to the same object or function in different scopes or translation units
+
+For example:
+int main()
+{
+    int a = 10;
+}
+
+
+- Scope: Block scope.
+- Lifetime: Until the execution leaves the block.
+- Linkage: No linkage.
+
+3. Block Scope and Local Variables
+- A block is a group of statements enclosed within { }.
+- Variables declared inside a block generally have block scope.
+
+Example:
+int main()
+{
+    int n = 10;
+
+    {
+        int num = 5;
+        printf("%d", num);
+    }
+
+    printf("%d", num);
+
+    return 0;
+}
+
+
+Output:
+
+The second printf() causes a compilation error because num is not accessible outside its block.
+
+Why?
+- num is declared inside the inner block.
+- Its scope ends at the closing }.
+- It cannot be accessed outside that block.
+
+
+3.1 Duplicate variable names
+
+Case 1: Same block – redeclaration error
+int main()
+{
+    int num = 10;
+    int num = 20;
+
+    return 0;
+}
+
+
+Error: Redeclaration of num in the same scope.
+
+Case 2: Nested block – allowed
+int main()
+{
+    int num = 10;
+
+    {
+        int num = 20;
+        printf("%d", num);
+    }
+
+    printf("%d", num);
+
+    return 0;
+}
+
+
+Output:
+20
+10
+
+Why?
+- The inner num hides (shadows) the outer num inside the inner block.
+- This is called variable shadowing.
+
+Case 3: Same block – duplicate declaration without initialization
+int main()
+{
+    int n;
+    int n;
+
+    return 0;
+}
+Error: Redeclaration of n.
+
+
+4. Scope of Variables Declared in a for Loop
+
+Example 1: Variable declared inside the for loop
+int main()
+{
+    for(int i = 0; i <= 5; i++)
+    {
+        printf("%d", i);
+    }
+
+    printf("%d", i);
+
+    return 0;
+}
+
+- The last printf() causes a compilation error.
+
+Reason:
+i is declared inside the for statement. Its scope is limited to the loop.
+
+Example 2: Variable declared outside the for loop
+int main()
+{
+    int i;
+
+    for(i = 0; i <= 5; i++)
+    {
+        printf("%d ", i);
+    }
+
+    printf("\n%d", i);
+
+    return 0;
+}
+
+Output:
+0 1 2 3 4 5
+6
+
+Why is the final value 6?
+- Initially, i = 0.
+- The loop runs while i <= 5.
+- After printing 5, i++ makes it 6.
+- Now i <= 5 is false.
+- The loop terminates.
+- Since i was declared outside the loop, we can access it afterward.
+
+5. Variable Shadowing in a for Loop
+
+int main()
+{
+    int i;
+
+    for(i = 1; i <= 3; i++)
+    {
+        int i = 10;
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+
+
+Output:
+10 10 10
+
+Explanation:
+
+There are two variables named i.
+- Outer i: Controls the for loop.
+- Inner i: Declared inside the loop block and initialized to 10.
+The inner variable shadows the outer variable inside the loop body.
+
+If you remove int i = 10;, the output becomes:
+1 2 3
+
+
+5.1 Function parameter and local variable with the same name
+Example:
+void fun(int a)
+{
+    int a = 10;
+    printf("%d", a);
+}
+
+This causes a compilation error.
+
+Why?
+- a is already declared as a function parameter.
+- The parameter and the function body's outermost block have overlapping scope.
+- You cannot redeclare a in that same scope.
+
+Correct version:
+void fun(int a)
+{
+    printf("%d", a);
+}
+
+
+
+6. Storage Classes in C
+- Storage classes specify properties of variables such as their storage duration, scope and linkage.
+1. auto
+2. register
+3. static
+
+
+6.1 AUTO Storage Class
+- By default, local variables have automatic storage duration.
+- auto is the keyword used to explicitly specify automatic storage duration for a block-scope variable.
+- Scope: Block scope.
+- Lifetime: Until execution leaves the block.
+- Linkage: No linkage.
+- Typically stored on the stack, but the compiler may use registers or optimize the variable away.
+
+Syntax:
+auto int n = 5;
+
+This is equivalent to:
+int n = 5;
+
+- The auto keyword is optional for ordinary local variables.
+
+Example: Dangling pointer
+int *fun()
+{
+    int n = 10;
+    return &n;
+}
+
+int main()
+{
+    int *ptr = fun();
+
+    printf("%d", *ptr);
+
+    return 0;
+}
+
+What is wrong here?
+1. n is a local variable inside fun().
+2. Its lifetime ends when fun() returns.
+3. The returned pointer points to an object whose lifetime has ended.
+4. ptr is therefore a dangling pointer.
+5. Dereferencing it causes undefined behaviour.
+Possible results include:
+- Garbage value.
+- Program crash.
+- Segmentation fault.
+Important: A segmentation fault is not guaranteed.
+
+6.2 REGISTER Storage Class
+
+- register requests that the compiler consider storing the variable in a CPU register.
+- It is only a suggestion.
+- The compiler may ignore the request.
+- It has automatic storage duration.
+- Scope: Block scope.
+- Lifetime: Until execution leaves the block.
+- Linkage: No linkage.
+Syntax:
+register int n;
+
+Important rule
+You cannot apply the address-of operator (&) to a variable declared with the register storage class.
+
+Example:
+int main()
+{
+    register int n;
+
+    scanf("%d", &n);
+
+    return 0;
+}
+
+- This is invalid because we are trying to access the address of a register variable.
+- The compiler must diagnose this constraint violation.
+
+But this is valid:
+int main()
+{
+    register int n = 10;
+
+    printf("%d", n);
+
+    return 0;
+}
+
+
+Remember:
+Operation       	Register variable
+Read its value	       Allowed
+Modify its value	     Allowed
+Use &n	             Not allowed
+
+
+6.3 STATIC Storage Class (Local Static Variable)
+A local static variable has the following properties:
+- Scope: Block scope.
+- Lifetime: Entire execution of the program.
+- Linkage: No linkage.
+- Storage: Static storage duration, typically in the data or BSS segment.
+Example:
+int main()
+{
+    static int a = 10;
+
+    printf("%d", a);
+
+    return 0;
+}
+
+
+Here:
+- a can only be accessed inside its block.
+- It exists throughout the execution of the program.
+- Its value is initialized only once.
+Important property of static variables
+- Static local variables retain their values between function calls.
+
+Example:
+#include <stdio.h>
+
+void fun()
+{
+    static int count = 0;
+
+    count++;
+
+    printf("%d ", count);
+}
+
+int main()
+{
+    fun();
+    fun();
+    fun();
+
+    return 0;
+}
+
+
+Output:
+1 2 3
+
+
+Why?
+- First call: count = 0, then becomes 1.
+- Second call: Previous value is retained, so it becomes 2.
+- Third call: Previous value is retained, so it becomes 3.
+Unlike an ordinary local variable, the static variable is not recreated and initialized to zero on every function call.
+
+7. Recursion and Stack Overflow
+Example:
+int fun(int i)
+{
+    if(i == 0)
+        return 0;
+    else
+    {
+        printf("%d", i);
+        fun(i--);
+    }
+}
+
+- segementation fault, stack overflow.
+This is incorrect for achieving the intended recursion.
+
+Why?
+
+i-- is post-decrement.
+
+It passes the original value of i to the recursive function and decrements the current function's local copy afterward.
+
+For example:
+fun(3);
+
+
+The recursive calls keep receiving 3:
+fun(3)
+fun(3)
+fun(3)
+fun(3)
+...
+
+
+- The base condition i == 0 is never reached.
+- Eventually, this can cause a stack overflow.
+
+Correct code
+#include <stdio.h>
+
+int fun(int i)
+{
+    if(i == 0)
+        return 0;
+    else
+    {
+        printf("%d ", i);
+        return fun(--i);
+    }
+}
+
+int main()
+{
+    fun(3);
+
+    return 0;
+}
+
+
+Output:
+3 2 1
+
+
+Explanation:
+Recursive function calls
+1. fun(3) → prints 3, calls fun(2)
+2. fun(2) → prints 2, calls fun(1)
+3. fun(1) → prints 1, calls fun(0)
+4. fun(0) → base condition reached, returns 0
+
+Recursion terminates successfully.
