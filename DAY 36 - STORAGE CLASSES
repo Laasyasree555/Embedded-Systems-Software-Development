@@ -1,13 +1,13 @@
 STORAGE CLASSES:
 1. Memory Segments in C
-A running C program generally uses different memory regions to store instructions and data.
+- A running C program generally uses different memory regions to store instructions and data.
 
 The commonly described memory regions are:
 1. Stack
 2. Heap
 3. Data segment
 4. Code (Text) segment
-There can also be a separate read-only data region for string literals and other constants.
+- There can also be a separate read-only data region for string literals and other constants.
 
 1.1 Stack
 - Stack stores function call information and automatic local variables.
@@ -16,6 +16,7 @@ There can also be a separate read-only data region for string literals and other
 - When a function finishes execution, its stack frame is removed/freed.
 - Memory is automatically managed.
 - Recursive function calls also use stack memory.
+
 Example:
 void fun()
 {
@@ -45,12 +46,8 @@ Stack overflow: If too many function calls occur, such as uncontrolled recursion
 Example:
 int *ptr = malloc(sizeof(int));
 
-Here, memory for an integer is dynamically allocated on the heap.
-
-If allocation fails, malloc() returns NULL.
-
-Important correction to your notes:
-
+- Here, memory for an integer is dynamically allocated on the heap.
+- If allocation fails, malloc() returns NULL.
 - memory-exhaustion errors occur when stack and heap pointers meet.
 - When the stack and heap grow towards each other and exhaust the available memory space between them, further memory allocation may fail.
 - A heap allocation can fail because sufficient suitable memory is unavailable.
@@ -66,9 +63,11 @@ Important correction to your notes:
 - It is a free space, It can be accesible to both stack and heap.
 Important: A hole is not a separate standard C memory segment. Its size and availability depend on the operating system and memory layout.
 
+
 1.4 Data Segment
 - The data segment stores global and static variables.
 - It is commonly divided into two parts:
+
 A. Initialized Data Segment
 - Stores initialized global and static variables.
 
@@ -85,6 +84,7 @@ int main()
 B. BSS Segment (Block Started by Symbol)
 - Stores uninitialized or zero-initialized global and static variables.
 - These variables are initialized to zero automatically.
+
 Example:
 int a;
 
@@ -96,18 +96,18 @@ int main()
 Here:
 - a = 0
 - b = 0
-Both are typically placed in the BSS segment.
+- Both are typically placed in the BSS segment.
 
 
 1.5 Code (Text) Segment
 - Stores the executable machine instructions of the program.
 - Typically protected against modification during normal execution.
 - String literals are generally stored in a separate read-only data region, not necessarily in the code segment.
+
 Example:
 char *ptr = "Hello";
 
-
-Here, "Hello" is a string literal.
+- Here, "Hello" is a string literal.
 
 Important:
 - Modifying a string literal results in undefined behaviour.
