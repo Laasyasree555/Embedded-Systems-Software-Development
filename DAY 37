@@ -1,1 +1,290 @@
+A21 - WAP to replace each string of one or more blanks by a single blank
+Description:
 
+Input string:
+Pointers         are      sharp           knives.
+Output String:
+Pointers are sharp knives.
+Blank can be spaces or tabs. (replace with single space).
+Pr-requisites:-
+Functions
+Pointers
+Objective: -
+
+To understand the concept of
+Functions, Arrays, and Pointers
+Inputs: -
+
+String with multi-spaces between words
+Sample execution: -
+Test Case 1:
+user@emertxe] ./remove_multi_space
+Enter the string with more spaces in between two words
+Pointers     are               sharp     knives.
+Pointers are sharp knives.
+
+Test Case 2:
+user@emertxe] ./remove_multi_space
+Enter the string with more spaces in between two words
+Welcome                to Emertxe
+Welcome to Emertxe
+
+Test Case 1:
+user@emertxe] ./remove_multi_space
+Enter the string with more spaces in between two words
+Welcome to Emertxe
+Welcome to Emertxe
+
+program:
+#include <stdio.h>
+
+void replace_blank(char []);
+
+void replace_blank(char *str)
+{
+   int i = 0, k;
+    while(str[i] != '\0')
+    {
+        if(str[i] == ' ' && str[i+1] == ' ')
+        {
+           for(k = i+1; str[k] != '\0'; k++)
+           {
+            str[k] = str[k+1];
+        }
+        }
+        else
+        i++;
+    }
+}
+int main()
+{
+    char str[100];
+    
+    printf("Enter the string with more spaces in between two words\n");
+    scanf("%[^\n]", str);
+    
+    replace_blank(str);
+    
+    printf("%s\n", str);
+}
+
+
+A22 - WAP to implement getword function
+Description:
+
+int getword(char *word)
+Create a function named getword.
+Function will receive the string from main
+Function should return the length of the first word.
+Pr-requisites:-
+Functions
+Pointers
+Objective: -
+To understand the concept of
+Functions and Pointers
+Inputs: -
+          String
+Sample execution: -
+Test Case 1:
+user@emertxe] ./getword
+Enter the string : Welcome to Emertxe
+You entered Welcome and the length is 7
+
+Test Case 2:
+user@emertxe] ./getword
+Enter the string : Hello
+You entered Hello and the length is 5
+
+program:
+#include <stdio.h>
+#include <string.h>
+int getword(char str[]);
+int getword(char str[])
+{
+    int i = 0;
+    while(str[i] != ' ' && str[i] != '\0')
+    {
+        i++;
+    }
+    return i;
+    
+}
+
+int main()
+{
+        int len = 0, i;
+	    char str[100];
+		printf("Enter the string : ");
+		scanf(" %[^\n]", str);
+
+		len = getword(str);
+		char val[len];
+		for(i = 0; i < len; i++)
+		{
+		    val[i] = str[i];
+		}
+		val[i] = '\0';
+        printf("You entered %s and the length is %d\n", val, len);
+}
+
+
+A23 - WAP to implement atoi function
+Description:
+
+int my_atoi(const char *s)
+The function will recieve a string and covert the number stored in the string into exact integer number.
+Return the number.
+Pr-requisites:-
+Functions
+Pointers
+Objective: -
+
+To understand the concept of
+Functions and Pointers
+Inputs: -
+          String, String and Integer
+
+Sample execution: -
+Test Case 1 :
+Enter a numeric string: 12345
+String to integer is 12345
+
+Test Case 2 :
+Enter a numeric string: -12345
+String to integer is -12345
+
+Test Case 3 :
+Enter a numeric string: +12345
+String to integer is 12345
+
+Test Case 4 :
+Enter a numeric string: +-12345
+String to integer is 0
+
+Test Case 5 :
+Enter a numeric string: 12345-
+String to integer is 12345
+
+Test Case 6 :
+Enter a numeric string: abcd12345
+String to integer is 0
+
+Test Case 7 :
+Enter a numeric string: 12345abcd
+String to integer is 12345
+
+program:
+#include <stdio.h>
+
+int my_atoi(const char str[])
+{
+    int i = 0, num = 0, sign = 1;
+
+    if (str[i] == '+' || str[i] == '-')
+    {
+        if (str[i] == '-')
+            sign = -1;
+        i++;
+    }
+
+    while(str[i] != '\0')
+    {
+        if(str[i] >= '0' && str[i] <= '9')
+        {
+            num = num * 10 + (str[i] - '0');
+            i++;
+        }
+        else
+        break;
+    }
+    return sign * num;
+}
+
+int main()
+{
+    char str[20];
+    
+    printf("Enter a numeric string : ");
+    scanf("%s", str);
+    
+    printf("String to integer is %d\n", my_atoi(str));
+}
+
+A24 - WAP to implement itoa function
+Description:
+
+void itoa(int n, char *s)
+Convert integer n into a string and store the string in s.
+Pr-requisites:-
+Functions
+Pointers
+Objective: -
+
+To understand the concept of
+
+Functions and Pointers
+Inputs: -
+          String, String and Integer
+Sample execution: -
+Test Case 1:
+user@emertxe] ./itoa
+Enter the number : 1234
+Integer to string is 1234
+
+Test Case 2:
+user@emertxe] ./itoa
+Enter the number : -1234
+Integer to string is -1234
+
+Test Case 3:
+user@emertxe] ./itoa
+Enter the number : +1234
+Integer to string is 1234
+
+Test Case 4:
+user@emertxe] ./itoa
+Enter the number : a1234
+Integer to string is 0
+
+program:
+#include <stdio.h>
+
+void itoa(int num, char str[])
+{
+    int ind = 0;
+    if(num <0)
+    {
+        str[ind++] = '-';
+        num = -1 *num;
+    }
+    if(num == 0)
+    {
+        str[0] = '0';
+        return;
+    }
+    while(num != 0)
+    {
+        str[ind++] = (num%10) + '0';
+        num = num/10;
+    }
+    str[ind] = '\0';
+}
+
+int main()
+{
+    int num, rev = 0, digit;
+    char str[10];
+    
+    printf("Enter the number:");
+    scanf("%d", &num);
+    while(num != 0)
+    {
+    digit = num%10;
+    rev = rev *10 + digit;
+    num = num/10;
+    }
+    num = rev;
+    itoa(num, str);
+    
+    printf("Integer to string is %s", str);
+}
