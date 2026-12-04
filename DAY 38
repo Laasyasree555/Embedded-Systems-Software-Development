@@ -1,1 +1,230 @@
+A25 - WAP to reverse the given string using iterative method
+Description:
 
+Read a string from user.
+Implement using loops.
+Do not print character by character.
+Pr-requisites:-
+
+Strings
+Loops
+Objective: -
+
+To understand the concept of
+Reversing the string
+Inputs: -
+
+          String
+
+Sample execution: -
+Test Case 1:
+user@emertxe] ./str_rev
+Enter a string : Hello World
+Reverse string is : dlroW olleH
+
+Test Case 2:
+user@emertxe] ./str_rev
+Enter a string : EMERTXE
+Reverse string is : EXTREME
+
+program:
+#include <stdio.h>
+#include <string.h>
+
+void reverse_iterative(char str[]);
+void reverse_iterative(char str[])
+{
+    int len = strlen(str);
+    int i = 0, j = len - 1;
+    char rev[50];
+
+    while (j >= 0)
+    {
+        rev[i] = str[j];
+        i++;
+        j--;
+    }
+    rev[i] = '\0';
+
+    strcpy(str, rev);
+}
+
+int main()
+{
+    char str[30];
+    
+    printf("Enter any string : ");
+    scanf("%[^\n]", str);
+    
+    reverse_iterative(str);
+    
+    printf("Reversed string is %s\n", str);
+}
+
+A26 - WAP to reverse the given string using recursive method
+Description:
+
+Read a string from user.
+Implement using recursive function without using any loops
+Do not print character by character.
+Pr-requisites:-
+
+Strings
+Loops
+Objective: -
+
+To understand the concept of
+Reversing the string
+Inputs: -
+
+String
+NOTE : Should not use static, global variables and loops
+
+Sample execution: -
+Test Case 1:
+user@emertxe] ./str_rev
+Enter a string : Hello World
+Reverse string is : dlroW olleH
+
+Test Case 2:
+user@emertxe] ./str_rev
+Enter a string : EMERTXE
+Reverse string is : EXTREME
+
+program:
+#include <stdio.h>
+#include <string.h>
+
+void reverse_recursive(char str[], int ind, int len);
+
+void reverse_recursive(char str[], int ind, int len)
+{
+    char temp;
+
+    if (len <= 1)
+    return;
+    temp = str[0];
+    str[0] = str[len - 1];
+    str[len - 1] = temp;
+
+    reverse_recursive(str + 1, ind, len - 2);
+}
+int main()
+{
+    char str[30];
+    int index = 0, len;
+    printf("Enter any string : ");
+    scanf("%[^\n]", str);
+    len = strlen(str);
+    reverse_recursive(str, index, len);
+    
+    printf("Reversed string is %s\n", str);
+}
+
+
+A27 - WAP to implement strtok function
+Description:
+
+Read string1 and string2 from user.
+Call my_strtok (string1, string2);
+Should treat string2 as delimitter in string1 and should return 1 st field.
+If you call again my_strtok (NULL, string2), it should return second field in string1 treating string2 as delimitter.
+Pr-requisites:-
+
+Storage Classes
+Strings
+Pointers
+Objective: -
+
+To understand the concept of
+Strings functions
+Inputs: -
+              2 Strings
+Sample execution: -
+Test Case 1:
+user@emertxe] ./my_strtok
+Enter string1 : Bangalore;;::---Chennai:;Kolkata:;Delhi:-:Mumbai
+Enter string2 : ;./-:
+Tokens :
+Bangalore
+Chennai
+Kolkata
+Delhi
+Mumbai
+
+Test Case 2:
+user@emertxe] ./my_strtok
+Enter string1 : -;Bangalore;;::---Chennai:;Kolkata:;Delhi:-
+Enter string2 : ;./-:
+Tokens :
+Bangalore
+Chennai
+Kolkata
+Delhi
+
+program:
+#include <stdio.h>
+#include <string.h>
+#include <stdio_ext.h>
+
+char *my_strtok(char str[], const char delim[]);
+
+char *my_strtok(char str[], const char delim[])
+{
+    static char *curr = NULL;
+    char *start;
+    if(str != NULL)
+    {
+        curr = str;
+    }
+    if(curr == NULL)
+    {
+        return NULL;
+    }
+    while(*curr != '\0' && strchr(delim, *curr) != NULL)
+    {
+        curr++;
+    }
+    if(*curr == '\0')
+    {
+        curr = NULL;
+        return NULL;
+    }
+    start = curr;
+    while(*curr != '\0' && strchr(delim, *curr) == NULL)
+    {
+        curr++;
+    }
+    if(*curr != '\0')
+    {
+    *curr = '\0';
+    curr++;
+    }
+    else
+    {
+        curr = NULL;
+    }
+    return start;
+}
+int main()
+{
+    char str[50], delim[50];
+    
+    //printf("Enter the string  : ");
+    scanf("%s", str);
+    
+    __fpurge(stdout);
+ 
+    printf("Enter the delimeter : ");
+    scanf("\n%s", delim);
+    __fpurge(stdout);
+    
+    char *token = my_strtok(str, delim);
+    printf("Tokens :\n");
+    
+    while (token)
+    {
+        printf("%s\n", token);
+        token = my_strtok(NULL, delim);
+    }
+}
